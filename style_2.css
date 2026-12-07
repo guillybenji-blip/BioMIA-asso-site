@@ -1,0 +1,172 @@
+/* CSS : l'apparence. Palette claire avec des surfaces noires et des accents lime. */
+:root {
+  --fond-clair: #e9e9e9;
+  --noir: #111111;
+  --bleu: #1d58f0;
+  --bleu-clair: #2454c6;
+  --lime: #e3f646;
+  --texte: #181818;
+  --texte-sombre: #f5f5f5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--fond-clair); color: var(--texte);
+  font: 1.05rem/1.65 system-ui, sans-serif;
+}
+/* Titres en serif : un côté plus organique que les polices techniques */
+h1, h2, h3, .logo { font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); line-height: 1.05; margin: 0 0 1.2rem; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin: 0 0 1rem; max-width: 22ch; }
+h3 { margin: 0 0 .4rem; font-size: 1.4rem; color: var(--bleu-clair); }
+.bleu { color: var(--bleu-clair); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+/* En-tête : flexbox place le logo à gauche et le menu à droite */
+.entete {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .8rem 2rem; background: rgba(17,17,17,.96); color: var(--texte-sombre); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(227,246,70,.25);
+}
+.entete-identite { display: flex; align-items: center; gap: 1.2rem; }
+.logo { display: flex; align-items: center; gap: .5rem; font-size: 1.4rem; text-decoration: none; }
+.onglet-site {
+  padding: .35rem 0; border-bottom: 2px solid var(--lime);
+  color: var(--texte-sombre); font-weight: 600; text-decoration: none;
+}
+.onglet-site:hover { color: var(--lime); }
+#menu { display: flex; align-items: center; gap: 1.5rem; }
+#menu a { text-decoration: none; }
+#menu a:not(.bouton):hover { color: var(--lime); }
+#burger { display: none; }
+
+/* Boutons */
+.bouton {
+  display: inline-block; background: var(--lime); color: #07131a; font-weight: 600;
+  padding: .75rem 1.4rem; border: 2px solid var(--lime); border-radius: 2rem;
+  text-decoration: none; cursor: pointer; font-size: 1rem; margin: 0 .6rem .6rem 0;
+}
+.bouton:hover { background: transparent; color: var(--bleu-clair); }
+.bouton.contour { background: transparent; color: var(--texte); border-color: var(--bleu-clair); }
+.bouton.contour:hover { background: var(--bleu); border-color: var(--bleu); color: #fff; }
+.bouton.petit { padding: .45rem 1rem; margin: 0; }
+
+/* Accueil : le canvas est posé derrière le texte (position absolute) */
+.hero { position: relative; min-height: 88vh; display: flex; align-items: center; overflow: hidden; }
+#cellules { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-texte { position: relative; max-width: 46rem; padding: 3rem 2rem; margin: 0 auto 0 max(2rem, 6vw); }
+.hero-texte p { max-width: 38rem; font-size: 1.2rem; margin: 0 0 1.8rem; }
+
+/* Blocs de contenu */
+.bloc { max-width: 70rem; margin: 0 auto; padding: 5rem 2rem; }
+.repere { color: var(--bleu-clair); margin: 0 0 .8rem; }
+.intro { max-width: 40rem; margin: 0 0 2.5rem; }
+/* Grid : colonnes automatiques selon la largeur de l'écran */
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem; }
+
+/* Cartes : cadre vert-jaune, coins asymétriques en forme de feuille */
+.carte {
+  border: 2px solid var(--bleu-clair); border-radius: 2.2rem .5rem 2.2rem .5rem;
+  padding: 1.6rem; background: rgba(227,246,70,.04); transition: transform .2s;
+}
+.carte:hover { transform: translateY(-4px); }
+.carte p { margin: 0; }
+.carte.sombre { background: #191919; }
+
+/* Bande noire : grande forme arrondie qui accueille les actualités */
+.bande-bleue { background: var(--noir); border-radius: 4rem 4rem 0 0; margin-top: 1rem; color: var(--texte-sombre); }
+.bande-bleue h2 { color: var(--texte-sombre); }
+.bande-bleue .carte { border-color: #bdbdbd; }
+.bande-bleue .carte h3 { color: var(--lime); }
+.bande-bleue .carte p { color: var(--texte-sombre); }
+.bande-bleue .repere { color: var(--lime); }
+.bande-bleue .bloc { padding-bottom: 6rem; }
+
+/* Formulaire */
+form { max-width: 34rem; display: grid; gap: .5rem; }
+label { margin-top: .6rem; color: var(--bleu-clair); }
+input, select, textarea {
+  width: 100%; padding: .75rem 1rem; font: inherit; color: var(--texte);
+  background: rgba(255,255,255,.04); border: 2px solid var(--texte); border-radius: 1rem .3rem 1rem .3rem;
+}
+input.erreur, textarea.erreur, select.erreur { border-color: #ff7a7a; }
+select option { color: #07131a; }
+#retour { min-height: 1.6rem; margin: .4rem 0 0; }
+
+.pied-page {
+  padding: 3rem max(2rem, calc((100% - 70rem) / 2)) 1.5rem;
+  background: var(--noir); color: var(--texte-sombre);
+}
+.pied-contenu {
+  display: grid; grid-template-columns: 1fr 1.5fr 1fr; align-items: start;
+  gap: 2rem; padding-bottom: 2rem;
+}
+.pied-liens a, .coordonnees, .lien-instagram {
+  display: inline-flex; align-items: center; gap: .75rem; color: #fff;
+  text-decoration: none;
+}
+.pied-liens a:hover, .coordonnees:hover, .lien-instagram:hover { color: var(--lime); }
+.pied-contact { display: grid; gap: 1rem; justify-items: center; }
+.coordonnees svg, .lien-instagram svg {
+  width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  flex: 0 0 auto;
+}
+.pied-reseaux h2 { margin: 0 0 .75rem; font: 600 1rem/1.4 system-ui, sans-serif; }
+.point-instagram { fill: currentColor; stroke: none; }
+.pied-logo {
+  display: flex; justify-content: center; align-items: center; gap: .5rem;
+  padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.35);
+  color: #fff; font: 1.4rem "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  text-decoration: none;
+}
+.pied-copyright { margin: .75rem 0 0; text-align: center; font-size: .85rem; opacity: .8; }
+.navigation-legale { display: flex; align-items: center; gap: 1.5rem; }
+.navigation-legale a { text-decoration: none; }
+.navigation-legale a:hover { color: var(--lime); }
+.grille-parcours { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .8rem; }
+.grille-parcours .carte {
+  min-width: 0; aspect-ratio: 1; display: flex; flex-direction: column;
+  justify-content: center; padding: .9rem; border-color: #c5c5c5;
+  border-radius: 1.4rem; background: #d7d7d7;
+}
+.grille-parcours h3 { overflow-wrap: anywhere; font-size: 1.1rem; line-height: 1.2; }
+.grille-parcours p { font-size: .85rem; line-height: 1.35; }
+.grille-bureau { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.carte-bureau { padding: 1.2rem; border-color: #c5c5c5; border-radius: 1.4rem; background: #d7d7d7; }
+.photo-bureau {
+  display: grid; place-items: center; height: 11rem; margin-bottom: 1rem;
+  border-radius: 1rem; background: #c8c8c8; color: #777;
+}
+.photo-bureau svg { width: 5rem; height: 5rem; fill: currentColor; }
+.carte-bureau h3 { color: var(--texte); }
+.role-bureau { margin: 0 0 .5rem; color: var(--bleu-clair); font-weight: 700; }
+.description-bureau { margin: 0; }
+
+/* Téléphone : le menu se replie sous un bouton */
+@media (max-width: 720px) {
+  .entete { padding: .8rem 1rem; }
+  .entete-identite { gap: .6rem; }
+  .logo { gap: .3rem; font-size: 1.15rem; }
+  .onglet-site { font-size: .9rem; }
+  #burger { display: block; background: none; color: var(--texte-sombre); border: 2px solid var(--texte-sombre); border-radius: 2rem; padding: .35rem .8rem; font: inherit; }
+  #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; padding: 1.2rem 2rem; background: var(--noir); color: var(--texte-sombre); }
+  #menu.ouvert { display: flex; }
+  .navigation-legale { gap: .8rem; font-size: .9rem; }
+  .bande-bleue { border-radius: 2rem 2rem 0 0; }
+  .pied-contenu { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; }
+  .pied-liens { order: 2; }
+  .pied-contact { order: 1; }
+  .pied-reseaux { order: 3; }
+  .pied-reseaux .lien-instagram { justify-content: center; }
+}
+@media (max-width: 1024px) { .grille-parcours { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grille-parcours { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 360px) { .grille-parcours { grid-template-columns: 1fr; } }
+@media (max-width: 360px) {
+  .entete { flex-wrap: wrap; }
+  .navigation-legale { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .carte { transition: none; } }

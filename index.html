@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!-- HTML : le squelette. Structure inspirée de dauia.com : en-tête, accueil, à propos (4 pôles), actualités, contact, pied de page. -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symbiose — Association étudiante</title>
+  <link rel="stylesheet" href="style_2.css">
+</head>
+<body>
+
+<header class="entete">
+  <div class="entete-identite">
+    <a class="logo" href="#accueil">
+      <!-- Logo en SVG : une cellule (cercle) avec son noyau -->
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <circle cx="14" cy="14" r="12" fill="none" stroke="#e3f646" stroke-width="2"/>
+        <circle cx="17" cy="12" r="4" fill="#2f6bff"/>
+      </svg>
+      Symbiose
+    </a>
+    <a class="onglet-site" href="parcours.html">Parcours</a>
+    <a class="onglet-site" href="bureau.html">Bureau</a>
+  </div>
+  <button id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false">Menu</button>
+  <nav id="menu">
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#actus">Actualités</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Accueil : le canvas dessine les cellules animées derrière le texte (voir script.js) -->
+  <section class="hero" id="accueil">
+    <canvas id="cellules" aria-hidden="true"></canvas>
+    <div class="hero-texte">
+      <h1>Observer le vivant. <span class="bleu">Comprendre ce qui pousse.</span></h1>
+      <p>Symbiose réunit des étudiants curieux autour de la biologie, de la donnée et des systèmes qui s'auto-organisent.</p>
+    </div>
+  </section>
+
+  <section class="bloc" id="apropos">
+    <p class="repere">[ 01 ] À propos</p>
+    <h2>Quatre pôles, un même organisme.</h2>
+    <p class="intro">Chaque pôle joue un rôle, comme les organes d'un être vivant : on apprend, on fabrique, on partage et on invite.</p>
+    <div class="grille">
+      <article class="carte">
+        <h3>Racines</h3>
+        <p>Ateliers et formations pour apprendre les bases, du débutant à l'expert.</p>
+      </article>
+      <article class="carte">
+        <h3>Cellules</h3>
+        <p>Projets encadrés en équipe, de l'idée au prototype, pour construire un vrai portfolio.</p>
+      </article>
+      <article class="carte">
+        <h3>Spores</h3>
+        <p>Communication, rencontres et soirées pour faire circuler les idées.</p>
+      </article>
+      <article class="carte">
+        <h3>Canopée</h3>
+        <p>Conférences avec des chercheurs et professionnels invités.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Bande bleue : met en valeur les actualités -->
+  <section class="bande-bleue" id="actus">
+    <div class="bloc">
+      <p class="repere">[ 02 ] Actualités</p>
+      <h2>Ce qui germe en ce moment</h2>
+      <div class="grille">
+        <article class="carte sombre"><h3>Atelier d'introduction</h3><p>Remplace ce texte par la date et le lieu de ton prochain événement.</p></article>
+        <article class="carte sombre"><h3>Nouveau projet</h3><p>Présente ici un projet en cours ou terminé.</p></article>
+        <article class="carte sombre"><h3>Conférence à venir</h3><p>Annonce un intervenant et le sujet abordé.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="contact">
+    <p class="repere">[ 03 ] Contact</p>
+    <h2>Parlons de vos idées.</h2>
+    <p class="intro">Rejoindre l'association, proposer un projet ou monter un partenariat : écrivez-nous.</p>
+    <!-- novalidate : c'est notre JavaScript qui vérifie le formulaire -->
+    <form id="formulaire" novalidate>
+      <label for="nom">Nom</label>
+      <input id="nom" name="nom" type="text" autocomplete="name">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <label for="sujet">Sujet</label>
+      <select id="sujet" name="sujet">
+        <option value="">Sélectionner…</option>
+        <option>Devenir membre</option>
+        <option>Proposer un projet</option>
+        <option>Partenariat</option>
+        <option>Autre</option>
+      </select>
+      <label for="msg">Message</label>
+      <textarea id="msg" name="msg" rows="4"></textarea>
+      <button type="submit" class="bouton">Envoyer le message</button>
+      <p id="retour" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="pied-page">
+  <div class="pied-contenu">
+    <nav class="pied-liens" aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+
+    <div class="pied-contact" aria-label="Coordonnées">
+      <div class="coordonnees">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/>
+        </svg>
+        <span>Téléphone à renseigner</span>
+      </div>
+      <div class="coordonnees">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+        <span>Adresse e-mail à renseigner</span>
+      </div>
+    </div>
+
+    <div class="pied-reseaux">
+      <h2>Réseaux sociaux</h2>
+      <a class="lien-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (nouvel onglet)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle class="point-instagram" cx="18" cy="6" r="1"/>
+        </svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </div>
+
+  <a class="pied-logo" href="#accueil" aria-label="Symbiose, retour à l'accueil">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+      <circle cx="14" cy="14" r="12" fill="none" stroke="#e3f646" stroke-width="2"/>
+      <circle cx="17" cy="12" r="4" fill="#2f6bff"/>
+    </svg>
+    <span>Symbiose</span>
+  </a>
+  <p class="pied-copyright">© 2026 Symbiose. Tous droits réservés.</p>
+</footer>
+
+<script src="script_2.js"></script>
+</body>
+</html>
